@@ -1,0 +1,11 @@
+name = "ph-auction-rooms"
+main = "src/index.js"
+compatibility_date = "2026-11-28"
+
+[[durable_objects.bindings]]
+name = "AUCTION_STORE"
+class_name = "AuctionStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AuctionStore"]
