@@ -67,7 +67,40 @@ header.top .wrap { min-height: 48px; }
 .card-play-cta { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; margin: 12px 0 0; padding: 0 17px; border-radius: 12px; background: var(--ac); color: #111; font-size: 13px; font-weight: 800; letter-spacing: .04em; text-decoration: none; transition: transform .18s, box-shadow .18s; }
 .card-play-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,0,0,.25); }
 
+
+.auction-dash { margin: 0 0 16px; padding: clamp(18px, 3vw, 26px); border: 1px solid var(--room-line); border-radius: 22px; background: radial-gradient(ellipse at 90% 0, color-mix(in srgb, var(--ac) 16%, transparent), transparent 45%), var(--room-card); box-shadow: var(--room-shadow); }
+.auction-dash__head { display: grid; grid-template-columns: minmax(0,1fr) minmax(220px,.72fr); align-items: center; gap: 22px; }
+.auction-dash__eyebrow { color: var(--ac); font-size: 10px; font-weight: 900; letter-spacing: .17em; text-transform: uppercase; }
+.auction-dash h2 { margin: 5px 0 3px; font-size: clamp(23px,3vw,34px); line-height: 1.1; }
+.auction-dash p { margin: 0; color: var(--room-muted); font-size: 13px; }
+.auction-dash__progress-label { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 9px; color: var(--room-muted); font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+.auction-dash__progress-label b { color: var(--tx); letter-spacing: 0; }
+.auction-dash__track { height: 9px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.09); }
+.auction-dash__track i { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac),white 25%)); box-shadow: 0 0 16px color-mix(in srgb,var(--ac),transparent 30%); transition: width .3s ease; }
+.auction-dash__stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 9px; margin-top: 19px; }
+.auction-dash__stats > div { min-width: 0; padding: 12px 13px; border: 1px solid rgba(255,255,255,.07); border-radius: 14px; background: rgba(255,255,255,.035); }
+.auction-dash__stats span { display: block; color: var(--room-muted); font-size: 9px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+.auction-dash__stats b { display: block; margin-top: 5px; overflow-wrap: anywhere; font-size: clamp(15px,2vw,20px); }
+.auction-dash__stats small { display: block; min-height: 14px; margin-top: 2px; color: var(--room-muted); font-size: 10px; }
+.room-count { color: var(--ac); font-size: 12px; }
+.room-team-card #st { display: grid; gap: 6px; }
+.room-squad-card #ms { display: grid; gap: 6px; max-height: 280px; overflow: auto; }
+.room-activity-card { margin-top: 14px !important; }
+.room-activity-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.room-activity-head #activity-caption { color: var(--room-muted); font-size: 10px; font-weight: 800; white-space: nowrap; }
+#bid-activity-list { display: grid; gap: 5px; margin-top: 9px; }
+.room-activity-row { display: grid; grid-template-columns: 26px minmax(0,1fr) auto; align-items: center; gap: 8px; min-height: 48px; padding: 6px 8px; border: 1px solid rgba(255,255,255,.06); border-radius: 12px; background: rgba(255,255,255,.025); }
+.room-activity-rank { display: grid; width: 23px; height: 23px; place-items: center; border-radius: 50%; background: color-mix(in srgb,var(--ac) 15%,transparent); color: var(--ac); font-size: 10px; font-weight: 900; }
+.room-activity-team { min-width: 0; overflow: hidden; font-size: 12px; font-weight: 900; text-overflow: ellipsis; white-space: nowrap; }
+.room-activity-team small { display: block; overflow: hidden; color: var(--room-muted); font-size: 10px; font-weight: 600; text-overflow: ellipsis; }
+.room-activity-row > b { color: var(--ac); font-size: 12px; white-space: nowrap; }
+#v-auc .room-team-card .row.me, #v-auc .room-team-card .row.lead { border-radius: 10px; background: rgba(255,255,255,.045); }
+
 @media (max-width: 760px) {
+  .auction-dash__head { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .auction-dash__stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .room-team-card #st .row { grid-template-columns: 42px minmax(0,.85fr) minmax(0,1.4fr); gap: 6px; padding: 8px; font-size: 11px; }
+  .room-team-card #st .row > span:last-child { text-align: right; font-size: 10px; }
   .room-hero { grid-template-columns: 1fr; align-items: start; gap: 16px; border-radius: 20px; }
   .room-hero .room-browse { justify-self: stretch; }
   #v-home > .grid.g2, #v-lobby > .grid.g2 { grid-template-columns: minmax(0, 1fr); }
