@@ -1,0 +1,99 @@
+/* Shared mobile-first room UI for IPL, WPL, BBL and Kabaddi. */
+:root {
+  --room-card: linear-gradient(145deg, rgba(24, 25, 29, .96), rgba(12, 13, 16, .98));
+  --room-line: color-mix(in srgb, var(--ac) 28%, #45474d);
+  --room-muted: #a9abb2;
+  --room-shadow: 0 18px 48px rgba(0, 0, 0, .32);
+}
+
+body { background: radial-gradient(ellipse at 50% -20%, color-mix(in srgb, var(--ac) 12%, transparent), transparent 46%), var(--bg); }
+header.top { position: sticky; top: 0; z-index: 50; background: rgba(5, 6, 8, .88); backdrop-filter: blur(16px); }
+header.top .wrap { min-height: 48px; }
+#who { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--room-line); border-radius: 999px; background: rgba(255,255,255,.045); color: #e9e9eb; font-size: 12px; font-weight: 700; }
+#who::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #f4b942; box-shadow: 0 0 12px currentColor; }
+#who:is([data-state="connected"])::before { background: #39d98a; }
+#who:is([data-state="offline"])::before { background: #ff6268; }
+
+.room-hero { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 24px; margin: 0 0 22px; padding: clamp(22px, 4vw, 38px); border: 1px solid var(--room-line); border-radius: 24px; background: radial-gradient(ellipse at 92% 0, color-mix(in srgb, var(--ac) 17%, transparent), transparent 40%), var(--room-card); box-shadow: var(--room-shadow); }
+.room-hero .room-kicker { display: block; margin-bottom: 9px; color: var(--ac); font-size: 11px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+.room-hero h1 { max-width: 760px; margin: 0; font-size: clamp(35px, 6vw, 62px); line-height: .98; }
+.room-hero p { max-width: 650px; margin: 12px 0 0; color: var(--room-muted); font-size: 15px; }
+.room-hero .room-browse { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 0 17px; border: 1px solid var(--room-line); border-radius: 14px; color: var(--tx); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.room-hero .room-browse:hover { border-color: var(--ac); color: var(--ac); }
+
+#v-home > .grid.g2, #v-lobby > .grid.g2 { align-items: start; grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr); gap: 16px; }
+#v-home .card, #v-lobby .card, #v-auc .card { border: 1px solid var(--room-line); border-radius: 22px; background: var(--room-card); box-shadow: var(--room-shadow); }
+#v-home .card, #v-lobby .card { padding: clamp(18px, 3vw, 28px); }
+#v-home .card h2, #v-lobby .card h2 { font-size: clamp(28px, 4vw, 42px) !important; }
+#v-home .lbl, #v-lobby .lbl, #v-auc .lbl { color: var(--room-muted); font-weight: 800; }
+#v-home .fld { min-height: 50px; border-color: #42444b; border-radius: 14px; background: #0a0b0e; }
+#v-home .fld:focus-visible, #v-home button:focus-visible, #v-lobby button:focus-visible, #v-auc button:focus-visible { outline: 3px solid color-mix(in srgb, var(--ac) 75%, white); outline-offset: 3px; }
+#v-home .chips button { min-height: 42px; border-color: #42444b; background: #111216; transition: border-color .18s, background .18s, transform .18s; }
+#v-home .chips button:hover { border-color: var(--ac); transform: translateY(-1px); }
+#v-home .chips button.on { border-color: var(--ac); background: color-mix(in srgb, var(--ac) 17%, #111216); color: var(--ac); }
+#v-home #mk, #v-home #jb { min-height: 54px; border: 0; border-radius: 15px; box-shadow: 0 8px 22px color-mix(in srgb, var(--ac) 18%, transparent); }
+#v-home #jc { min-height: 54px; margin: 8px 0 10px; border: 1px solid #42444b; border-radius: 14px; background: #090a0d; letter-spacing: .09em; text-transform: uppercase; }
+#pub { min-height: 52px; }
+#pub:empty::before { content: "Checking for open rooms…"; color: var(--room-muted); font-size: 13px; }
+#v-home .warn { margin: 0 0 16px; padding: 14px 16px; border-radius: 14px; }
+
+#v-lobby .grid.g2 { margin-bottom: 16px; }
+#v-lobby #lc { display: inline-flex; align-items: center; min-height: 74px; font-size: clamp(42px, 8vw, 68px); }
+#v-lobby #cp { min-height: 46px; border-radius: 13px; }
+#v-lobby #lp { display: grid; gap: 8px; }
+#v-lobby #go { min-height: 54px; border-radius: 15px; }
+#v-lobby > .card { padding: clamp(18px, 3vw, 28px); }
+#v-lobby .teams { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+#v-lobby .teams button { min-height: 66px; border: 1px solid #42444b; border-radius: 15px; background: #101115; transition: border-color .18s, transform .18s; }
+#v-lobby .teams button:hover { border-color: var(--ac); transform: translateY(-2px); }
+
+#v-auc > .grid { align-items: start; grid-template-columns: minmax(0, 1.7fr) minmax(280px, .8fr) !important; gap: 16px !important; }
+#v-auc .grid > * { min-width: 0; }
+#v-auc #lotcard { overflow: hidden; padding: clamp(18px, 3vw, 30px); border-color: color-mix(in srgb, var(--ac) 48%, #45474d); background: radial-gradient(ellipse at 90% 0, color-mix(in srgb, var(--ac) 15%, transparent), transparent 42%), var(--room-card); }
+#v-auc .lot { display: grid; grid-template-columns: minmax(150px, .65fr) minmax(0, 1fr); align-items: center; gap: clamp(16px, 3vw, 30px); }
+#v-auc .lot .ph { width: 100%; max-width: 260px; border-radius: 20px; overflow: hidden; box-shadow: 0 16px 36px rgba(0,0,0,.35); }
+#v-auc #lnm { font-size: clamp(32px, 5vw, 52px) !important; overflow-wrap: anywhere; }
+#v-auc #tm { min-width: 62px; padding: 6px 10px; border: 1px solid var(--room-line); border-radius: 999px; color: var(--ac); text-align: center; font-size: 16px; }
+#v-auc .bidn { color: var(--ac); font-size: clamp(34px, 5vw, 54px); }
+#v-auc .grid > div:nth-child(2) { position: sticky; top: 78px; display: grid; gap: 12px; }
+#v-auc .grid > div:nth-child(2) .card { margin-top: 0 !important; padding: 18px; }
+#v-auc .bid-dock { display: grid; gap: 8px; margin-top: 15px; }
+#v-auc .bid-dock #bid { min-height: 60px; border: 0; border-radius: 16px; font-size: 20px; box-shadow: 0 10px 28px color-mix(in srgb, var(--ac) 24%, transparent); }
+#v-auc .bid-dock #vskip, #v-auc .bid-dock #skip { min-height: 46px; border-radius: 13px; }
+#v-auc #last { padding: 12px; border-radius: 12px; background: rgba(255,255,255,.045); }
+#d3dock { max-width: 760px; margin-inline: auto; border: 1px solid var(--room-line); border-bottom: 0; border-radius: 20px 20px 0 0; }
+#d3bid { min-height: 56px; border-radius: 14px; touch-action: manipulation; }
+
+.card-play-cta { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; margin: 12px 0 0; padding: 0 17px; border-radius: 12px; background: var(--ac); color: #111; font-size: 13px; font-weight: 800; letter-spacing: .04em; text-decoration: none; transition: transform .18s, box-shadow .18s; }
+.card-play-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,0,0,.25); }
+
+@media (max-width: 760px) {
+  .room-hero { grid-template-columns: 1fr; align-items: start; gap: 16px; border-radius: 20px; }
+  .room-hero .room-browse { justify-self: stretch; }
+  #v-home > .grid.g2, #v-lobby > .grid.g2 { grid-template-columns: minmax(0, 1fr); }
+  #v-auc > .grid { grid-template-columns: minmax(0, 1fr) !important; }
+  #v-auc .grid > div:nth-child(2) { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #v-auc .grid > div:nth-child(2) #upn { grid-column: 1 / -1; }
+  #v-auc .lot { grid-template-columns: minmax(0, 1fr); }
+  #v-auc .lot .ph { max-width: 190px; margin: 0 auto; }
+  #v-auc .bid-dock { position: sticky; z-index: 35; bottom: max(10px, env(safe-area-inset-bottom)); margin: 14px -2px 0; padding: 9px; border: 1px solid var(--room-line); border-radius: 18px; background: rgba(8,9,12,.94); backdrop-filter: blur(14px); box-shadow: 0 10px 34px rgba(0,0,0,.42); }
+  #v-auc .bid-dock #bid { min-height: 58px; }
+  body.d3on #v-auc .bid-dock { display: none !important; }
+  body.d3on #d3dock { left: 0; right: 0; width: 100%; max-width: 600px; padding-top: 12px; }
+  body.d3on #d3bid { min-height: 58px; font-size: 18px; }
+  #v-lobby .teams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #v-lobby #lc { font-size: clamp(40px, 12vw, 58px); }
+}
+
+@media (max-width: 420px) {
+  .room-hero { padding: 20px 17px; }
+  #v-home .card, #v-lobby .card, #v-auc .card { border-radius: 18px; }
+  #v-home .chips { gap: 6px; }
+  #v-home .chips button { flex: 1 1 auto; padding-inline: 11px; }
+  #v-auc .grid > div:nth-child(2) { grid-template-columns: 1fr; }
+  #v-auc .grid > div:nth-child(2) #upn { grid-column: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><script>addEventListener("pagereveal",function(e){var v=e.viewTransition;v&&[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})})</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><script>addEventListener("pagereveal",function(e){var v=e.viewTransition;v&&[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})})</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="../assets/auction-room.css">
+</head><body>
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../assets/hub-theme.css">
@@ -178,11 +179,12 @@ body.urgent::after{content:"";position:fixed;inset:0;z-index:82;pointer-events:n
 .un-hub:hover{background:#ffb81c;color:#111!important}
 @media(max-width:760px){.un-logo{display:none}.un-in{gap:10px}}@media(max-width:600px){.un-in{flex-wrap:wrap;height:auto;padding:8px 0;row-gap:6px}.un-links{flex:1 0 100%;order:3;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}}
 </style><div id="unav" class="un"><div class="un-in"><a class="un-hub" href="https://deepak-c04.github.io/powerhouse-auction-hub/">&#8962; Hub</a><a class="un-logo" href="https://deepak-c04.github.io/powerhouse-auction-hub/">Power House <b>Auction</b> Hub</a><div class="un-sw"><a class="on" href="https://deepak-c04.github.io/powerhouse-auction-hub/ipl/home.html">IPL</a><a class="" href="https://deepak-c04.github.io/powerhouse-auction-hub/kabaddi/home.html">KABADDI</a><a class="" href="https://deepak-c04.github.io/powerhouse-auction-hub/wpl/home.html">WPL</a><a class="" href="https://deepak-c04.github.io/powerhouse-auction-hub/bbl/home.html">BBL</a></div><div class="un-links"><a href="https://deepak-c04.github.io/powerhouse-auction-hub/ipl/home.html" class="">Home</a><a href="https://deepak-c04.github.io/powerhouse-auction-hub/ipl/teams.html" class="">Teams</a><a href="https://deepak-c04.github.io/powerhouse-auction-hub/ipl/players.html" class="">Players</a><a href="https://deepak-c04.github.io/powerhouse-auction-hub/ipl/leaders.html" class="">Leaders</a><a href="https://deepak-c04.github.io/powerhouse-auction-hub/ipl/unsold.html" class="">Unsold</a><a href="https://deepak-c04.github.io/powerhouse-auction-hub/ipl/how-to-play.html" class="">How to Play</a><a href="https://deepak-c04.github.io/powerhouse-auction-hub/ipl/schedule.html" class="">Schedule</a><a href="https://deepak-c04.github.io/powerhouse-auction-hub/ipl/support.html" class="">Support</a><a href="https://deepak-c04.github.io/powerhouse-auction-hub/ipl/play.html" class="on pl">Play</a><a href="../roster-updates.html" class="">Updates</a></div></div></div><!--/unav-->
-<header class="top"><div class="wrap"><span><button class="btn g" id="del" style="display:none;padding:6px 14px;font-size:13px;margin-right:10px">Delete room</button><span class="note" id="who">Connecting…</span></span></div></header>
+<header class="top"><div class="wrap"><span><button class="btn g" id="del" style="display:none;padding:6px 14px;font-size:13px;margin-right:10px">Delete room</button><span class="note" id="who" role="status" aria-live="polite">Connecting…</span></span></div></header>
 <div class="wrap">
 <div id="v-home" class="view on">
- <div id="nodb" class="warn" hidden><b>Multiplayer is not available in this view.</b><br>Open this page while signed in to Claude, from a link someone shared with you as a Contributor (or as the owner). People with view-only access can watch a room but cannot bid.</div>
- <div id="ro" class="warn" hidden><b>You have view-only access.</b> You can watch rooms, but to create a room or bid, ask the owner to invite you as a <b>Contributor</b>.</div>
+ <section class="room-hero"><div><span class="room-kicker">POWER HOUSE · IPL LIVE AUCTION</span><h1>Create or join a room</h1><p>Host a live auction with friends, choose your settings and share an invite link. Joining only takes a room code.</p></div><a class="room-browse" href="players.html">Browse players</a></section>
+ <div id="nodb" class="warn" hidden><b>Room service is unavailable.</b><br>Check your connection and reload to try again. Your room and auction data have not been changed.</div>
+ <div id="ro" class="warn" hidden><b>This room is read-only.</b> You can watch the auction, but cannot take a team or bid.</div>
  <div class="grid g2" style="margin-top:6px">
   <div class="card"><div class="lbl">Create room</div><h2 style="font-size:40px;margin:4px 0 14px">SET UP YOUR AUCTION</h2>
    <label class="lbl" for="nm">Your name</label><input class="fld" id="nm" maxlength="20" placeholder="Your name" aria-label="Your name" autocomplete="nickname">
@@ -192,13 +194,13 @@ body.urgent::after{content:"";position:fixed;inset:0;z-index:82;pointer-events:n
    <div class="lbl">Players in auction</div><div class="chips" data-g="lots"><button data-v="30">30 quick</button><button class="on" data-v="80">80</button><button data-v="150">150</button><button data-v="253">All 253</button></div>
    <div class="lbl">Bid timer</div><div class="chips" data-g="secs"><button data-v="8">8s</button><button class="on" data-v="12">12s</button><button data-v="20">20s</button></div>
    <button class="btn big" id="mk">Create room</button></div>
-  <div><div class="card"><div class="lbl">Join room</div><h2 style="font-size:40px;margin:4px 0 14px">HAVE A CODE?</h2>
-   <input class="fld" id="jc" maxlength="12" placeholder="PH-XXXXX" autocomplete="off"><button class="btn big" id="jb">Join</button></div>
-   <div class="card" style="margin-top:14px"><div class="lbl">Live public rooms</div><div id="pub" class="side" style="margin-top:8px" aria-busy="true"><div class="ux-sk" aria-hidden="true"><i></i><i></i><i></i></div></div></div></div>
+  <div><div class="card"><div class="lbl">Join room</div><h2 style="font-size:40px;margin:4px 0 14px">JOIN WITH A CODE</h2>
+   <input class="fld" id="jc" maxlength="12" placeholder="PH-XXXXX" aria-label="Room code" autocomplete="off"><button class="btn big" id="jb">Join</button></div>
+   <div class="card" style="margin-top:14px"><div class="lbl">Live public rooms</div><div id="pub" class="side" style="margin-top:8px" aria-busy="true" aria-live="polite"><div class="ux-sk" aria-hidden="true"><i></i><i></i><i></i></div></div></div></div>
  </div></div>
 <div id="v-lobby" class="view">
  <div class="grid g2"><div class="card"><div class="lbl">Room code (share this)</div><div class="code" id="lc"></div><p class="note" id="lcfg"></p><p class="note">Friends open this page, tap Join, and enter the code. Each person picks a different franchise.</p>
-  <button class="btn g" id="cp">Copy code</button></div>
+  <button class="btn g" id="cp">Copy invite link</button></div>
   <div class="card"><div class="lbl">Players</div><div id="lp" class="side" style="margin-top:8px"></div><button class="btn big" id="go" style="margin-top:14px">Start auction</button><p class="note" id="gn"></p></div></div>
  <div class="card" style="margin-top:14px"><div class="lbl">Pick your franchise</div><div class="teams" id="lt"></div><div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn g" id="spec">👁 Spectate only (no team)</button><span class="note" id="specn" style="margin:0">Watch the auction without bidding. You can still run it as host.</span></div></div></div>
 <div id="v-auc" class="view">
@@ -209,7 +211,7 @@ body.urgent::after{content:"";position:fixed;inset:0;z-index:82;pointer-events:n
    <div><div class="lbl" id="lt2"></div><h2 id="lnm" style="font-size:44px;margin:4px 0"></h2><div class="note" id="lbase"></div><div class="stt" id="lst"></div>
    <div class="lbl">Current bid</div><div class="bidn" id="bn">-</div><div id="bl" style="font-weight:700"></div></div></div>
    <div class="bar" style="margin:16px 0"><i id="bb"></i></div>
-   <button class="btn big" id="bid">Bid</button><button class="btn g" id="vskip" style="display:none;margin-top:10px;width:100%">Vote to skip</button><button class="btn g" id="skip" style="display:none;margin-top:10px;width:100%">Skip player (host)</button><p class="note" id="bnote" style="margin:8px 0 0"></p></div>
+   <div class="bid-dock"><button class="btn big" id="bid">Bid</button><button class="btn g" id="vskip" style="display:none;margin-top:10px;width:100%">Vote to skip</button><button class="btn g" id="skip" style="display:none;margin-top:10px;width:100%">Skip player (host)</button><p class="note" id="bnote" style="margin:8px 0 0"></p></div></div>
    <div class="card" style="margin-top:14px"><div class="lbl">Last result</div><div id="last" style="font-weight:700;margin-top:4px">Waiting for the first sale…</div></div></div>
   <div><div class="card"><div class="lbl">Teams</div><div id="st" class="side" style="margin-top:6px"></div></div>
    <div class="card" style="margin-top:14px"><div class="lbl">My squad</div><div id="ms" class="side" style="margin-top:6px"></div></div><div class="card" id="upn" style="margin-top:14px"></div></div></div></div>
@@ -257,7 +259,7 @@ function chatUI(){if($("chatb"))return;
 function chatBadge(){var i=document.querySelector("#chatb i");if(!i)return;i.textContent=chatUn>0?(chatUn>9?"9+":chatUn):"";i.className=chatUn>0?"":"z"}
 function chatShow(on){chatUI();sbShow(on);$("chatb").style.display=on?"block":"none";if(!on){chatOpen=false;$("chatp").classList.remove("on");chatUn=0;chatN=-1;chatKs={};chatBadge()}}
 function chatSend(){var inp=$("chati"),t=inp.value.replace(/\s+/g," ").trim().slice(0,200);if(!t||!code)return;
- if(!canW||!uid)return toast("You need Contributor access to chat.");
+ if(!canW||!uid)return toast("Reconnect before chatting.");
  if(Date.now()-chatLast<1500)return toast("Slow down a little.");chatLast=Date.now();inp.value="";
  var id=Date.now()+"_"+uid.slice(0,6)+Math.floor(Math.random()*1e4);
  db.doc("rooms/"+code+"/chat/"+id).set({uid:uid,name:(mine?mine.name:name)||"Guest",team:mine?mine.team:"",text:t,t:Date.now()}).catch(function(){toast("Could not send.")})}
@@ -333,7 +335,7 @@ function tradeRender(){var box=$("trd");if(!box||!st||st.phase!=="ended")return;
  [].forEach.call(box.querySelectorAll("[data-td]"),function(b){b.onclick=function(){tradeSet(b.getAttribute("data-td"),"declined")}});
  [].forEach.call(box.querySelectorAll("[data-tc]"),function(b){b.onclick=function(){tradeSet(b.getAttribute("data-tc"),"cancelled")}})}
 function tradeSet(id,s){db.doc("rooms/"+code+"/trades/"+id).update({status:s}).catch(function(){toast("Could not update.")})}
-function tradeSend(){if(!mine||!canW||!uid)return toast("You need Contributor access to trade.");
+function tradeSend(){if(!mine||!canW||!uid)return toast("Reconnect before trading.");
  var f=trdF;if(!f.to||(f.give===""&&f.get===""))return toast("Pick at least one player.");
  var cash=+f.cash||0;if(cash>0&&mine.purse<cash)return toast("Not enough purse for that cash.");
  var id=Date.now()+"_"+uid.slice(0,6)+Math.floor(Math.random()*1e4);
@@ -446,7 +448,7 @@ function xiClick(e){var b=e.target.closest?e.target.closest("button"):null,me=xi
  xiSay(a==="auto"?"Suggested "+XC.lab+" filled in. Save to keep it.":"Cleared. Pick your players.");
  var g=document.querySelector('#xip [data-xa="'+a+'"]');if(g)g.focus()}
 async function xiSave(){var me=xiD.me;if(!me||!mine||mine.team!==me.t||xiD.busy)return;
- if(!canW||!uid)return toast("You need Contributor access to save your "+XC.lab+".");
+ if(!canW||!uid)return toast("Reconnect before saving your "+XC.lab+".");
  var sq=me.sq,sc=xiScore(xiD.sel,sq),need=xiNeed(sq);if(!need||sc.pick.length!==need)return toast("Pick "+need+" players first.");
  if(XC.ov!=null&&sc.ov>XC.ov)return toast("Too many overseas players.");
  var ids=sc.pick.map(function(p){return p.i});xiD.busy=true;xiRender(me);
@@ -469,14 +471,14 @@ function watchRoom(){unsubAll();order=makeOrder(code,cfg.lots);ver=-1;chatWatch(
  subs.push(ref("host/h").onSnapshot(function(s){hostDoc=s.exists?s.data():null;render()}));
  subs.push(db.doc("rooms/"+code).onSnapshot(function(s){if(s.exists)cfg=Object.assign({},cfg,s.data());else if(st&&code)roomGone("The host deleted this room.")}))}
 /* actions */
-async function create(){if(!db||!uid||canW===false)return toast("You need Contributor access to create a room.");name=($("nm").value||"Host").trim().slice(0,20)||"Host";
+async function create(){if(!db||!uid||canW===false)return toast("Room service is unavailable. Try again shortly.");name=($("nm").value||"Host").trim().slice(0,20)||"Host";
  var ch="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",c="PH-";for(var i=0;i<5;i++)c+=ch[Math.floor(Math.random()*ch.length)];
  var cf={code:c,hostId:uid,hostName:name,vis:opt.vis,purse:+opt.purse,ov:8,squad:+opt.squad,lots:+opt.lots,secs:+opt.secs,created:Date.now(),phase:"lobby",seated:0};
  try{code=c;var initial={phase:"lobby",lot:0,bid:0,leader:"",ver:0,dlMs:12000,last:null};await db.doc("rooms/"+c).set(cf);await db.doc("rooms/"+c+"/state/s").set(initial);await db.doc("rooms/"+c+"/host/h").set({uid:uid,hb:Date.now()});cfg=cf;st=initial;render();watchRoom()}catch(e){toast("Could not create the room ("+(e.code||"error")+").")}}
 async function join(c){c=(c||$("jc").value).trim().toUpperCase();if(!db)return;try{var d=await db.doc("rooms/"+c).get();if(!d.exists)return toast("Room not found.");var state=await db.doc("rooms/"+c+"/state/s").get();if(!state.exists)return toast("Room is not ready yet.");code=c;cfg=d.data();name=($("nm").value||"Player").trim().slice(0,20)||"Player";st=state.data();render();watchRoom()}catch(e){toast("Could not join ("+(e.code||"error")+").")}}
 var pend=null;
 var spec=false;async function spectate(){if(st.phase!=="lobby")return;spec=true;var ex=seatOf(uid);if(ex){var tt=ex.team;pend=null;delete seats[tt];render();try{await ref("seats/"+tt).delete()}catch(e){toast("Could not leave your team.")}}render()}
-async function claim(t){spec=false;if(!canW||!uid)return toast("You need Contributor access to pick a team.");if(st.phase!=="lobby")return;var ex=seatOf(uid);if(ex&&ex.team===t)return;
+async function claim(t){spec=false;if(!canW||!uid)return toast("Reconnect before choosing a team.");if(st.phase!=="lobby")return;var ex=seatOf(uid);if(ex&&ex.team===t)return;
  if(seats[t]&&seats[t].uid&&seats[t].uid!==uid)return toast(t+" is taken.");
  var nm=($("nm").value||name||"Player").trim().slice(0,20)||"Player",mine0=ex,seat={team:t,uid:uid,name:nm,purse:cfg.purse*100,squad:[],at:Date.now()};
  pend={t:t,s:seat,ex:ex?ex.team:null};var pk=pend;setTimeout(function(){if(pend===pk)pend=null},6000);
@@ -522,7 +524,7 @@ setInterval(function(){if(code&&isHost())ref("host/h").set({uid:uid,hb:Date.now(
 /* wiring */
 document.querySelectorAll(".chips").forEach(function(g){g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;opt[g.dataset.g]=b.dataset.v;g.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)})})});
 $("mk").onclick=create;$("jb").onclick=function(){join()};$("go").onclick=start;$("spec").onclick=spectate;$("bid").onclick=bidNow;$("skip").onclick=skip;$("vskip").onclick=voteSkip;$("lt").addEventListener("click",function(e){var t=e.target.closest(".tm");if(t)claim(t.dataset.t)});
-$("cp").onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(function(){b.textContent="Copied!"},function(){b.textContent=code})};
+$("cp").onclick=function(){var b=this,invite=new URL(location.href);invite.searchParams.set("room",code);(navigator.clipboard?navigator.clipboard.writeText(invite.toString()):Promise.reject()).then(function(){b.textContent="Invite link copied";setTimeout(function(){b.textContent="Copy invite link"},2200)},function(){b.textContent=code})};
 $("take").onclick=async function(){if(!mine)return;try{await ref("host/h").set({uid:uid,hb:Date.now()});await ref("state/s").update({ver:st.ver+1,dlMs:cfg.secs*1000})}catch(e){}};
 $("again").onclick=function(){roomGone()};$("del").onclick=delClick;
 /* boot */
@@ -1572,4 +1574,5 @@ if(C&&C.querySelector&&(C.querySelector(".pc")||C.id==="cg"||C.id==="pl")){
 <style id=vox-css>#vox{position:fixed;right:14px;bottom:58px;z-index:90;border:0;border-radius:14px;background:linear-gradient(180deg,#232938,#151a25);color:#fff;padding:8px 14px;font:700 12px Inter,system-ui,sans-serif;cursor:pointer;opacity:.9;box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 4px 0 #05070b,0 12px 18px -6px rgba(0,0,0,.75)}#vox:hover{opacity:1}#vox:active{transform:translateY(2px)}body.d3on #vox{bottom:calc(var(--d3dh,170px) + 54px)}@media(max-width:520px){#vox{right:10px}}</style>
 
 <link rel="stylesheet" href="../assets/ux.css"><script src="../assets/character-filmstrip.js" defer></script><script src="../assets/ux.js" defer></script>
+<script id="ph-room-invite">window.addEventListener("load",function(){var c=new URLSearchParams(location.search).get("room");if(!c)return;var input=document.getElementById("jc"),join=document.getElementById("jb");if(input&&join){input.value=c;setTimeout(function(){join.click()},250)}});</script>
 </body></html>

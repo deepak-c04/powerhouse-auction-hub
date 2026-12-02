@@ -43,10 +43,26 @@
   }
   function watch(load, next, fail) {
     var active = true, last = "";
+    function signatureOf(value) {
+      function documentValue(doc) {
+        return {
+          exists: !!doc.exists,
+          id: doc.id || "",
+          data: doc.exists && typeof doc.data === "function" ? doc.data() : null
+        };
+      }
+      if (value && Array.isArray(value.docs)) {
+        return JSON.stringify({ docs: value.docs.map(documentValue), size: value.size });
+      }
+      if (value && typeof value.exists === "boolean" && typeof value.data === "function") {
+        return JSON.stringify(documentValue(value));
+      }
+      return JSON.stringify(value);
+    }
     function refresh() {
       load().then(function (value) {
         if (!active) return;
-        var signature = JSON.stringify(value);
+        var signature = signatureOf(value);
         if (signature !== last) { last = signature; next(value); }
       }).catch(function (error) { if (active && fail) fail(error); });
     }
