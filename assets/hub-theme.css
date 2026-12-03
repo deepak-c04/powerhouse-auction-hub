@@ -22,6 +22,14 @@ body[data-sport]{
     linear-gradient(145deg,rgba(var(--ph-arena-primary),.025),transparent 44%),
     linear-gradient(180deg,#080b10 0%,#05070a 58%,#05070a 100%)!important;
 }
+body.ph-home[data-sport="ipl"]{--ph-arena-art:url("ipl-arena.svg")}
+body.ph-home[data-sport="wpl"]{--ph-arena-art:url("wpl-arena.svg")}
+body.ph-home[data-sport="bbl"]{--ph-arena-art:url("bbl-arena.svg")}
+body.ph-home[data-sport="kabaddi"]{--ph-arena-art:url("kabaddi-arena.svg")}
+body.ph-home[data-sport]{background:linear-gradient(180deg,rgba(5,7,10,.16),rgba(5,7,10,.3) 42%,rgba(5,7,10,.76)),var(--ph-arena-art) center 42%/cover fixed no-repeat,radial-gradient(ellipse 760px 460px at 14% 0%,rgba(var(--ph-arena-primary),.2),transparent 70%),radial-gradient(ellipse 680px 500px at 100% 12%,rgba(var(--ph-arena-secondary),.15),transparent 70%),linear-gradient(180deg,#080b10 0%,#05070a 58%,#05070a 100%)!important}
+@keyframes ph-stadium-light{from{background-position:center,center 42%,14% 0%,100% 12%,center}to{background-position:center,center 42%,18% 5%,96% 16%,center}}
+@media(min-width:761px){body.ph-home[data-sport]{animation-name:fxin,ph-stadium-light;animation-duration:.5s,24s;animation-timing-function:ease,ease-in-out;animation-iteration-count:1,infinite;animation-direction:normal,alternate}}
+@media(prefers-reduced-motion:reduce){body.ph-home[data-sport]{animation:none!important}}
 nav,header.top{background:rgba(5,7,10,.86)!important;border-color:var(--ph-line)!important;box-shadow:0 12px 38px -28px #000}
 .logo,.logo b{color:var(--ph-bone)!important}.logo b{color:var(--ph-red)!important}
 .links,.gnav a,.lot,.tag,.lbl,.note,.sub,.role,.lead-by,.pi small,.rivals p,details p,footer{color:var(--ph-muted)!important}
