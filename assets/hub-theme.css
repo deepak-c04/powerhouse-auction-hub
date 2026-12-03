@@ -48,4 +48,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 @media(pointer:coarse){button,.btn,.un-links a,.un-sw a,.un-hub{min-height:44px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.card:hover,.box:hover,.pc:hover{transform:none}}
-
+/* Keep the main auction actions within reach on small screens after the hero. */
+.ph-quick-dock{display:none}
+@media(max-width:760px){
+  body:has(.ph-quick-dock){padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  .ph-quick-dock{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;background:rgba(8,11,14,.94);border:1px solid var(--ph-line);border-radius:18px;box-shadow:0 12px 36px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+  .ph-quick-dock.is-visible{opacity:1;visibility:visible;transform:none}
+  .ph-quick-dock a{display:flex;min-height:46px;align-items:center;justify-content:center;border:1px solid var(--ph-line);border-radius:12px;color:var(--ph-bone);font:700 14px/1.2 Inter,system-ui,sans-serif;text-align:center;text-decoration:none}
+  .ph-quick-dock a:first-child{background:linear-gradient(135deg,#d7b968,var(--ph-gold));border-color:rgba(223,231,224,.62);color:var(--ph-ink)}
+  .ph-quick-dock a:focus-visible{outline:3px solid var(--ph-gold);outline-offset:2px}
+}
+@media(prefers-reduced-motion:reduce){.ph-quick-dock{transition:none}}
