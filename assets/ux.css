@@ -298,21 +298,21 @@ body[data-sport] {
 
 /* Keep legacy league templates inside the same three-color system. */
 html, body { background-color: #09090d !important; overflow-x: clip !important; }
-body *:not(#ph-palette-scope) {
+body:not(.ph-home) *:not(#ph-palette-scope) {
   color: #fffaf2 !important;
   border-color: rgba(255, 250, 242, .2) !important;
   background-color: transparent !important;
 }
-body :is(a:not(.btn):not(.ux-trigger), .cap, .eyebrow, .tag, .lbl, .role,
+body:not(.ph-home) :is(a:not(.btn):not(.ux-trigger), .cap, .eyebrow, .tag, .lbl, .role,
          .hero-kicker, .code, .bidn, .cur, .num, .stats b, .stt b, .pi em,
          .tab.on, .tabs .on, .chip.on, .chips .on):not(#ph-palette-scope) {
   color: #ff5a00 !important;
 }
-body :is(nav, header, .un, .un-in, .un-hub, .card, .box, .pc, .team, .tm,
+body:not(.ph-home) :is(nav, header, .un, .un-in, .un-hub, .card, .box, .pc, .team, .tm,
          .fp, .rivals, .rbox, .pod, .mode, .ph, .ux-cmd, .ux-mega, .ux-toast):not(#ph-palette-scope) {
   background-color: #09090d !important;
 }
-body :is(.btn, button, .ux-toast button, .ux-cmd li.it.sel):not(#ph-palette-scope) {
+body:not(.ph-home) :is(.btn, button, .ux-toast button, .ux-cmd li.it.sel):not(#ph-palette-scope) {
   color: #09090d !important;
   background-color: #ff5a00 !important;
   background-image: none !important;
@@ -324,31 +324,229 @@ body button:not(.btn):not(.ux-toast button):not(.on):not(.sel):not([aria-pressed
   background-image: none !important;
   border-color: rgba(255, 250, 242, .3) !important;
 }
-body :is(.tab.on, .tabs .on, .chip.on, .chips .on):not(#ph-palette-scope) {
+body:not(.ph-home) :is(.tab.on, .tabs .on, .chip.on, .chips .on):not(#ph-palette-scope) {
   color: #09090d !important;
   background-color: #ff5a00 !important;
   border-color: #fffaf2 !important;
 }
-body :is(.btn.ghost, .btn.g, .ghost, .ux-trigger):not(#ph-palette-scope) {
+body:not(.ph-home) :is(.btn.ghost, .btn.g, .ghost, .ux-trigger):not(#ph-palette-scope) {
   color: #fffaf2 !important;
   background-color: #09090d !important;
   border-color: rgba(255, 250, 242, .4) !important;
 }
-body :is(input, select, textarea, .fld, .tools input, .ux-cmd input):not(#ph-palette-scope) {
+body:not(.ph-home) :is(input, select, textarea, .fld, .tools input, .ux-cmd input):not(#ph-palette-scope) {
   color: #fffaf2 !important;
   background-color: #09090d !important;
   border-color: rgba(255, 250, 242, .3) !important;
 }
-body :is(.card, .box, .pc, .team, .tm, .fp, .rivals, .rbox, .pod, .mode):not(#ph-palette-scope) {
+body:not(.ph-home) :is(.card, .box, .pc, .team, .tm, .fp, .rivals, .rbox, .pod, .mode):not(#ph-palette-scope) {
   box-shadow: 3px 3px 0 rgba(255, 90, 0, .72) !important;
 }
-body .team:not(#ph-palette-scope) { background-image: none !important; border-left-color: #ff5a00 !important; }
-body :is(.warn, .toast):not(#ph-palette-scope) {
+body:not(.ph-home) .team:not(#ph-palette-scope) { background-image: none !important; border-left-color: #ff5a00 !important; }
+body:not(.ph-home) :is(.warn, .toast):not(#ph-palette-scope) {
   color: #09090d !important;
   background-color: #ff5a00 !important;
   border-color: #fffaf2 !important;
 }
-body :is(a:focus-visible, button:focus-visible, input:focus-visible,
+body:not(.ph-home) :is(a:focus-visible, button:focus-visible, input:focus-visible,
          select:focus-visible, textarea:focus-visible):not(#ph-palette-scope) {
   outline-color: #ff5a00 !important;
 }
+
+/* Home pages: a calmer editorial direction with league-specific headlines. */
+body.ph-home {
+  --ph-home-ink: #09090d;
+  --ph-home-surface: #111116;
+  --ph-home-paper: #fffaf2;
+  --ph-home-muted: rgba(255, 250, 242, .68);
+  --ph-home-line: rgba(255, 250, 242, .18);
+  --ph-gold: #ff5a00;
+  --ph-red: #ff5a00;
+  --ux-accent: #ff5a00;
+  --ux-canvas: #09090d;
+  color: var(--ph-home-paper) !important;
+  background: var(--ph-home-ink) !important;
+}
+body.ph-home :is(nav, header.top, .un, .un-in, .un-hub) {
+  color: var(--ph-home-paper) !important;
+  background: var(--ph-home-ink) !important;
+  border-color: var(--ph-home-line) !important;
+  box-shadow: none !important;
+}
+body.ph-home :is(.hero, .hm-hero) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+body.ph-home :is(h1, h2, h3, .display) {
+  color: var(--ph-home-paper) !important;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+  font-weight: 750 !important;
+  letter-spacing: -.045em !important;
+  text-transform: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  animation: none !important;
+  text-wrap: balance;
+}
+body.ph-home h1 {
+  max-width: 12ch;
+  font-size: clamp(3rem, 7vw, 5.75rem) !important;
+  line-height: 1.02 !important;
+}
+body.ph-home h1 :is(span, .g) {
+  color: var(--ph-home-paper) !important;
+  background: none !important;
+  -webkit-text-fill-color: var(--ph-home-paper) !important;
+  animation: none !important;
+}
+body.ph-home :is(.cap, .lbl, .eyebrow, .tag, .hero-kicker) {
+  display: inline-block;
+  width: auto;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: var(--ph-home-muted) !important;
+  background: none !important;
+  box-shadow: none !important;
+  font: 600 11px/1.45 Inter, ui-sans-serif, system-ui, sans-serif !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase;
+  transform: none !important;
+}
+body.ph-home .gwrap { display: none !important; }
+body.ph-home :is(.card, .box, .pc, .team, .tm, .fp, .hm-t, .hm-lot, .hm-pl,
+                 .stats > div, .rivals, .rbox, .pod, .mode, .tile, .sp, .art,
+                 .cards a) {
+  color: var(--ph-home-paper) !important;
+  background-color: var(--ph-home-surface) !important;
+  border: 1px solid var(--ph-home-line) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+body.ph-home :is(.team, .tm, .fp, .hm-t) {
+  background-image: none !important;
+  animation: none !important;
+}
+body.ph-home :is(.fp.on, .team.on, .tm.on, .hm-t.on) {
+  color: var(--ph-home-paper) !important;
+  background-color: #17171d !important;
+  border-color: #ff5a00 !important;
+  box-shadow: inset 3px 0 #ff5a00 !important;
+}
+body.ph-home .fp.on::after { content: none !important; }
+body.ph-home :is(.btn, button) {
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+  font-weight: 650 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .16s ease;
+}
+body.ph-home a.btn:not(.ghost):not(.g):not(.o),
+body.ph-home button.btn:not(.ghost):not(.g):not(.o) {
+  color: var(--ph-home-ink) !important;
+  background: #ff5a00 !important;
+  border: 1px solid #ff5a00 !important;
+}
+body.ph-home :is(.btn.ghost, .btn.g, .btn.o, .ghost) {
+  color: var(--ph-home-paper) !important;
+  background: transparent !important;
+  border: 1px solid var(--ph-home-line) !important;
+}
+body.ph-home a:not(.btn):not(.un-hub):not(.un-logo) {
+  color: var(--ph-home-paper) !important;
+}
+body.ph-home a:not(.btn):not(.un-hub):not(.un-logo):hover,
+body.ph-home :is(.un-links a:hover, .un-sw a:hover, nav a:hover) {
+  color: #ff5a00 !important;
+}
+body.ph-home :is(.btn, button, .fp, .team, .tm, .hm-t):hover {
+  transform: translateY(-1px);
+  border-color: #ff5a00 !important;
+}
+body.ph-home :is(.btn, .fp, .team, .tm, .hm-t)::before { display: none !important; }
+body.ph-home :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #ff5a00 !important;
+  outline-offset: 3px;
+}
+@media (max-width: 680px) {
+  body.ph-home h1 { font-size: clamp(2.65rem, 10vw, 4rem) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.ph-home :is(.btn, button, .fp, .team, .tm, .hm-t) { transition: none !important; }
+}
+
+html body.ph-home[data-sport="ipl"] .hero .tag { display: none !important; }
+
+/* Keep the default league accent orange; inline team selections can still
+   replace it, so choosing a franchise keeps its existing theme behavior. */
+html:root:has(body.ph-home) {
+  --accent: #ff5a00;
+  --accent-ink: #09090d;
+  --ac: #ff5a00;
+  --kgl: #ff5a00;
+  --hero: color-mix(in srgb, #ff5a00 22%, #09090d);
+}
+html body.ph-home[data-sport] {
+  background-color: #09090d !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important;
+}
+html body.ph-home[data-sport="ipl"] {
+  background-image: radial-gradient(ellipse 70% 58% at 82% 12%, color-mix(in srgb, var(--hero) 62%, transparent), transparent 72%), linear-gradient(180deg, #111116, #09090d 70%) !important;
+}
+html body.ph-home[data-sport="wpl"] {
+  background-image: radial-gradient(ellipse 58% 66% at 94% 8%, color-mix(in srgb, var(--hero) 56%, transparent), transparent 74%), linear-gradient(145deg, #111116, #09090d 65%) !important;
+}
+html body.ph-home[data-sport="bbl"] {
+  background-image: radial-gradient(ellipse 78% 50% at 38% 0%, color-mix(in srgb, var(--hero) 52%, transparent), transparent 72%), linear-gradient(180deg, #111116, #09090d 72%) !important;
+}
+html body.ph-home[data-sport="kabaddi"] {
+  background-image: radial-gradient(ellipse 72% 54% at 74% 20%, color-mix(in srgb, var(--hero) 58%, transparent), transparent 74%), linear-gradient(145deg, #111116, #09090d 68%) !important;
+}
+body.ph-home #kgi,
+html body.ph-home[data-sport] #phr-amb { display: none !important; }
+body.ph-home .un-sw a.on {
+  color: #09090d !important;
+  background: #ff5a00 !important;
+  border-color: #ff5a00 !important;
+}
+body.ph-home .un-links a.on {
+  color: #fffaf2 !important;
+  background: rgba(255, 90, 0, .12) !important;
+}
+body.ph-home .demo {
+  color: #09090d !important;
+  background: #ff5a00 !important;
+}
+body.ph-home #kgi .kg-world,
+body.ph-home #kgi .kg-spark,
+body.ph-home #kgl-grain,
+body.ph-home #kgl-trail,
+body.ph-home #kgl-ring,
+body.ph-home #kgx-bar {
+  display: none !important;
+}
+body.ph-home #kgi .kg-glow { opacity: .12 !important; }
+body.ph-home .kgl-w {
+  display: inline;
+  overflow: visible;
+  vertical-align: baseline;
+  padding: 0;
+  margin: 0;
+}
+body.ph-home .kgl-w > span {
+  display: inline;
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+body.ph-home .kgx-r {
+  opacity: 1 !important;
+  translate: none !important;
+  scale: none !important;
+  transition: none !important;
+}
+body.ph-home .kgx-t { transform: none !important; rotate: none !important; }
+body.ph-home .kgx-g::after { display: none !important; }
