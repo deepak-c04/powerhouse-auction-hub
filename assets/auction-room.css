@@ -96,7 +96,65 @@ header.top .wrap { min-height: 48px; }
 .room-activity-row > b { color: var(--ac); font-size: 12px; white-space: nowrap; }
 #v-auc .room-team-card .row.me, #v-auc .room-team-card .row.lead { border-radius: 10px; background: rgba(255,255,255,.045); }
 
+
+.results-root { padding: clamp(16px,3vw,28px); }
+.results-overview { margin: -2px -2px 20px; padding: clamp(20px,4vw,34px); border: 1px solid var(--room-line); border-radius: 22px; background: radial-gradient(ellipse at 90% 0,color-mix(in srgb,var(--ac) 18%,transparent),transparent 45%),var(--room-card); }
+.results-eyebrow { color: var(--ac); font-size: 10px; font-weight: 900; letter-spacing: .17em; text-transform: uppercase; }
+.results-overview h2 { margin: 6px 0; font-size: clamp(30px,5vw,48px); line-height: 1; }
+.results-overview > p { margin: 0; color: var(--room-muted); }
+.results-overview__stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; margin-top: 20px; }
+.results-overview__stats > div { padding: 12px; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; background: rgba(255,255,255,.035); }
+.results-overview__stats span,.results-team-card__stats span { display: block; color: var(--room-muted); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.results-overview__stats b { display: block; margin-top: 4px; font-size: 19px; }
+.results-build-link { display: inline-flex; min-height: 44px; align-items: center; margin-top: 14px; padding: 0 16px; border-radius: 12px; background: var(--ac); color: #111; font-weight: 900; text-decoration: none; }
+.results-personal-head { display: flex; align-items: center; gap: 16px; margin-top: 10px; padding: 15px; border-left: 3px solid var(--ac); border-radius: 14px; background: color-mix(in srgb,var(--ac) 7%,var(--room-card)); }
+.results-personal-head h2 { margin: 0; font-size: clamp(24px,4vw,36px) !important; }
+.results-personal-head .note { margin: 2px 0 0; }
+.results-personal-grade { flex: 0 0 auto; display: grid; width: 58px; height: 58px; place-items: center; border: 2px solid var(--ac); border-radius: 16px; color: var(--ac); font-size: 25px; font-weight: 900; }
+.results-personal-head .gr { font: 900 25px/1 Inter,sans-serif; letter-spacing: 0; text-align: center; }
+.results-personal-stats { margin-top: 12px; }
+.results-build-link { display: inline-flex; min-height: 44px; align-items: center; margin-top: 12px; padding: 0 15px; border-radius: 12px; background: var(--ac); color: #111; font-weight: 900; text-decoration: none; }
+
+.results-teams { margin-top: 22px; }
+.results-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 18px 0 12px; }
+.results-section-heading h2 { margin: 3px 0 0; font-size: clamp(24px,4vw,34px); }
+.results-team-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.results-team-card { min-width: 0; padding: 16px; overflow: hidden; border: 1px solid var(--room-line); border-left: 3px solid var(--result-team,var(--ac)); border-radius: 17px; background: var(--room-card); box-shadow: var(--room-shadow); }
+.results-team-card.is-yours { border-color: color-mix(in srgb,var(--result-team) 60%,var(--room-line)); background: radial-gradient(ellipse at 100% 0,color-mix(in srgb,var(--result-team) 12%,transparent),transparent 55%),var(--room-card); }
+.results-team-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.results-team-card__head h3 { margin: 3px 0 0; font-size: 25px; }
+.results-team-card__head p { margin: 1px 0 0; color: var(--room-muted); font-size: 12px; }
+.results-rank { color: var(--room-muted); font-size: 9px; font-weight: 900; letter-spacing: .12em; }
+.results-grade { flex: 0 0 auto; padding: 5px 9px; border: 1px solid color-mix(in srgb,var(--result-team) 60%,var(--room-line)); border-radius: 10px; color: var(--result-team); font-size: 15px; font-weight: 900; }
+.results-team-card__stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; margin-top: 14px; }
+.results-team-card__stats > div { min-width: 0; padding: 8px; border-radius: 10px; background: rgba(255,255,255,.035); }
+.results-team-card__stats b { display: block; margin-top: 4px; overflow-wrap: anywhere; font-size: 13px; }
+.results-team-card__stats b small { color: var(--room-muted); font-size: 10px; }
+.results-section-label { display: block; margin-bottom: 6px; color: var(--room-muted); font-size: 9px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+.results-team-card__section,.results-team-card__top { margin-top: 13px; }
+.results-role-list { display: flex; flex-wrap: wrap; gap: 5px; }
+.results-role { padding: 4px 7px; border: 1px solid rgba(255,255,255,.08); border-radius: 999px; color: var(--room-muted); font-size: 10px; }
+.results-role b { color: var(--tx); }
+.results-team-card__top > b { display: block; font-size: 14px; }
+.results-team-card__top > span:last-child { color: var(--room-muted); font-size: 11px; }
+.results-roster { margin-top: 13px; border-top: 1px solid var(--room-line); }
+.results-roster summary { padding: 11px 0 1px; color: var(--tx); font-size: 12px; font-weight: 800; cursor: pointer; }
+.results-roster__items { display: grid; gap: 5px; margin-top: 8px; }
+.results-roster__items > div { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 9px; border-radius: 9px; background: rgba(255,255,255,.035); }
+.results-roster__items b { display: block; font-size: 11px; }
+.results-roster__items small { display: block; color: var(--room-muted); font-size: 10px; }
+.results-roster__items strong { color: var(--ac); font-size: 11px; white-space: nowrap; }
+#rp+#xip:not([hidden]) { margin-top: 14px; }
+
 @media (max-width: 760px) {
+  .results-personal-head { align-items: flex-start; }
+  .results-personal-grade { width: 48px; height: 48px; border-radius: 13px; font-size: 21px; }
+  .results-team-grid { grid-template-columns: minmax(0,1fr); }
+  .results-team-card--mine .results-team-card__stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .results-overview__stats { gap: 6px; }
+  .results-overview__stats > div { padding: 9px; }
+  .results-overview__stats b { font-size: 16px; }
+  .results-section-heading { align-items: start; flex-direction: column; }
   .auction-dash__head { grid-template-columns: minmax(0,1fr); gap: 14px; }
   .auction-dash__stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .room-team-card #st .row { grid-template-columns: 42px minmax(0,.85fr) minmax(0,1.4fr); gap: 6px; padding: 8px; font-size: 11px; }
