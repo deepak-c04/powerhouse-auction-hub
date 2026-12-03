@@ -153,3 +153,202 @@ p, li, figcaption { text-wrap: pretty; }
 /* ------------------------------------- auction room: character filmstrip */
 .ph-film { position: relative; height: 420px; border-radius: 12px; overflow: hidden; }
 @media (max-width: 650px) { .ph-film { height: 480px; } }
+
+/* PH THREE-COLOR GEN Z REFRESH */
+:root {
+  color-scheme: dark;
+  --ph-ink: #09090d;
+  --ph-surface: #111116;
+  --ph-bone: #fffaf2;
+  --ph-muted: rgba(255, 250, 242, .68);
+  --ph-line: rgba(255, 250, 242, .18);
+  --ph-gold: #ff5a00;
+  --ph-red: #ff5a00;
+  --ux-accent: #ff5a00;
+  --ux-canvas: #09090d;
+}
+
+html { background: #09090d !important; }
+body { color: #fffaf2 !important; }
+body[data-sport] {
+  --ph-arena-primary: 255, 90, 0;
+  --ph-arena-secondary: 255, 90, 0;
+}
+
+:where(h1, h2, h3, .display) {
+  color: #fffaf2;
+  font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  font-weight: 900;
+  letter-spacing: .015em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+:where(h1) { line-height: .92; }
+:where(h2, h3) { line-height: .98; }
+:where(h1 span, .code, .bidn, .cur, .num, .stats b, .stt b, .pi em) {
+  color: #ff5a00 !important;
+}
+:where(.cap, .eyebrow, .tag, .lbl, .role, .hero-kicker) {
+  color: #ff5a00 !important;
+  font-weight: 900;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+:where(.cap, .eyebrow, .hero-kicker) {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 6px 10px;
+  border: 1px solid #ff5a00;
+  background: #09090d;
+  box-shadow: 3px 3px 0 #ff5a00;
+}
+
+:where(nav, header.top, .un, .un-in, .un-hub) {
+  color: #fffaf2 !important;
+  background: rgba(9, 9, 13, .96) !important;
+  border-color: rgba(255, 250, 242, .2) !important;
+  box-shadow: 0 3px 0 #ff5a00, 0 16px 36px rgba(0, 0, 0, .32) !important;
+}
+:where(nav a, .links a, .gnav a, .un a, .un-links a) {
+  color: #fffaf2 !important;
+}
+:where(nav a:hover, .links a:hover, .gnav a:hover, .un a:hover, .un-links a:hover,
+       nav a:focus-visible, .un a:focus-visible) {
+  color: #ff5a00 !important;
+}
+:where(a:not(.btn):not(.ux-trigger):not(.team):not(.tm)) { color: #ff5a00; }
+
+:where(.card, .box, .pc, .team, .tm, .fp, .rivals, .rbox, .pod, .mode,
+       .ux-cmd, .ux-mega, .ux-toast) {
+  color: #fffaf2 !important;
+  background-color: #111116 !important;
+  border: 1px solid rgba(255, 250, 242, .2) !important;
+  border-radius: 10px !important;
+  box-shadow: 4px 4px 0 rgba(255, 90, 0, .78) !important;
+}
+:where(.card:hover, .box:hover, .pc:hover, .team:hover, .tm:hover, .fp:hover,
+       .rbox:hover, .pod:hover, .mode:hover) {
+  border-color: #ff5a00 !important;
+  box-shadow: 5px 5px 0 #ff5a00 !important;
+  transform: translateY(-3px);
+}
+:where(.fp.on, .team.on, .tm.on, .mode.on, .tab.on) {
+  color: #09090d !important;
+  background: #ff5a00 !important;
+  border-color: #fffaf2 !important;
+  box-shadow: 0 0 0 2px #ff5a00, 4px 4px 0 #fffaf2 !important;
+}
+
+:where(.btn, .ux-toast button, .ux-cmd li.it.sel) {
+  color: #09090d !important;
+  background: #ff5a00 !important;
+  border: 2px solid #fffaf2 !important;
+  border-radius: 8px !important;
+  box-shadow: 3px 3px 0 #fffaf2 !important;
+  font-weight: 900 !important;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+:where(.btn.ghost, .btn.g, .ghost, .ux-mega a:hover) {
+  color: #fffaf2 !important;
+  background: #09090d !important;
+  border: 1px solid rgba(255, 250, 242, .45) !important;
+  box-shadow: 3px 3px 0 #ff5a00 !important;
+}
+:where(input, select, textarea, .fld, .tools input, .ux-cmd input) {
+  color: #fffaf2 !important;
+  background: #09090d !important;
+  border-color: rgba(255, 250, 242, .24) !important;
+}
+:where(input, select, textarea, .fld, .tools input):focus-visible {
+  outline: 2px solid #ff5a00 !important;
+  border-color: #ff5a00 !important;
+}
+:where(th, .tabs button.on, .chips button.on, .tabs .on, .chip.on) {
+  color: #09090d !important;
+  background: #ff5a00 !important;
+}
+:where(td, th, .row, .list li, .item, .pc .pi, .tm .tx) {
+  border-color: rgba(255, 250, 242, .16) !important;
+}
+:where(.bar, .pr .b) { background: rgba(255, 250, 242, .18) !important; }
+:where(.bar i, .pr .b i) { background: #ff5a00 !important; }
+:where(.warn, .toast, .ux-toast) {
+  color: #09090d !important;
+  background: #ff5a00 !important;
+  border-color: #fffaf2 !important;
+}
+:where(.ux-kbd, .ux-cmd kbd) {
+  color: #fffaf2;
+  border-color: rgba(255, 250, 242, .32);
+  background: #111116;
+}
+:where(a:focus-visible, button:focus-visible, input:focus-visible,
+       select:focus-visible, textarea:focus-visible) {
+  outline: 3px solid #ff5a00 !important;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.card, .box, .pc, .team, .tm, .fp, .rbox, .pod, .mode) {
+    transition: none !important;
+  }
+}
+
+/* Keep legacy league templates inside the same three-color system. */
+html, body { background-color: #09090d !important; overflow-x: clip !important; }
+body *:not(#ph-palette-scope) {
+  color: #fffaf2 !important;
+  border-color: rgba(255, 250, 242, .2) !important;
+  background-color: transparent !important;
+}
+body :is(a:not(.btn):not(.ux-trigger), .cap, .eyebrow, .tag, .lbl, .role,
+         .hero-kicker, .code, .bidn, .cur, .num, .stats b, .stt b, .pi em,
+         .tab.on, .tabs .on, .chip.on, .chips .on):not(#ph-palette-scope) {
+  color: #ff5a00 !important;
+}
+body :is(nav, header, .un, .un-in, .un-hub, .card, .box, .pc, .team, .tm,
+         .fp, .rivals, .rbox, .pod, .mode, .ph, .ux-cmd, .ux-mega, .ux-toast):not(#ph-palette-scope) {
+  background-color: #09090d !important;
+}
+body :is(.btn, button, .ux-toast button, .ux-cmd li.it.sel):not(#ph-palette-scope) {
+  color: #09090d !important;
+  background-color: #ff5a00 !important;
+  background-image: none !important;
+  border-color: #fffaf2 !important;
+}
+body button:not(.btn):not(.ux-toast button):not(.on):not(.sel):not([aria-pressed="true"]):not(#ph-palette-scope) {
+  color: #fffaf2 !important;
+  background-color: #09090d !important;
+  background-image: none !important;
+  border-color: rgba(255, 250, 242, .3) !important;
+}
+body :is(.tab.on, .tabs .on, .chip.on, .chips .on):not(#ph-palette-scope) {
+  color: #09090d !important;
+  background-color: #ff5a00 !important;
+  border-color: #fffaf2 !important;
+}
+body :is(.btn.ghost, .btn.g, .ghost, .ux-trigger):not(#ph-palette-scope) {
+  color: #fffaf2 !important;
+  background-color: #09090d !important;
+  border-color: rgba(255, 250, 242, .4) !important;
+}
+body :is(input, select, textarea, .fld, .tools input, .ux-cmd input):not(#ph-palette-scope) {
+  color: #fffaf2 !important;
+  background-color: #09090d !important;
+  border-color: rgba(255, 250, 242, .3) !important;
+}
+body :is(.card, .box, .pc, .team, .tm, .fp, .rivals, .rbox, .pod, .mode):not(#ph-palette-scope) {
+  box-shadow: 3px 3px 0 rgba(255, 90, 0, .72) !important;
+}
+body .team:not(#ph-palette-scope) { background-image: none !important; border-left-color: #ff5a00 !important; }
+body :is(.warn, .toast):not(#ph-palette-scope) {
+  color: #09090d !important;
+  background-color: #ff5a00 !important;
+  border-color: #fffaf2 !important;
+}
+body :is(a:focus-visible, button:focus-visible, input:focus-visible,
+         select:focus-visible, textarea:focus-visible):not(#ph-palette-scope) {
+  outline-color: #ff5a00 !important;
+}
