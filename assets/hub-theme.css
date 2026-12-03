@@ -11,6 +11,17 @@ body{
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
+body[data-sport="ipl"]{--ph-arena-primary:255,184,28;--ph-arena-secondary:224,35,28}
+body[data-sport="wpl"]{--ph-arena-primary:235,55,150;--ph-arena-secondary:112,72,225}
+body[data-sport="bbl"]{--ph-arena-primary:48,173,255;--ph-arena-secondary:80,78,220}
+body[data-sport="kabaddi"]{--ph-arena-primary:255,90,31;--ph-arena-secondary:255,184,28}
+body[data-sport]{
+  background:
+    radial-gradient(ellipse 760px 460px at 14% 0%,rgba(var(--ph-arena-primary),.2),transparent 70%),
+    radial-gradient(ellipse 680px 500px at 100% 12%,rgba(var(--ph-arena-secondary),.15),transparent 70%),
+    linear-gradient(145deg,rgba(var(--ph-arena-primary),.025),transparent 44%),
+    linear-gradient(180deg,#080b10 0%,#05070a 58%,#05070a 100%)!important;
+}
 nav,header.top{background:rgba(5,7,10,.86)!important;border-color:var(--ph-line)!important;box-shadow:0 12px 38px -28px #000}
 .logo,.logo b{color:var(--ph-bone)!important}.logo b{color:var(--ph-red)!important}
 .links,.gnav a,.lot,.tag,.lbl,.note,.sub,.role,.lead-by,.pi small,.rivals p,details p,footer{color:var(--ph-muted)!important}
@@ -19,7 +30,8 @@ a,button,input,select,textarea{transition:color .25s ease,background-color .25s 
 a,button{touch-action:manipulation}
 h1,h2,h3{color:var(--ph-bone)}
 h1 span,.code,.bidn,.cur,.num,.stats b,.stt b{color:var(--ph-gold)!important}
-.hero{background:radial-gradient(900px 460px at 80% -10%,rgba(201,162,74,.18),transparent),radial-gradient(560px 460px at 10% 30%,rgba(224,35,28,.08),transparent),transparent!important}
+.hero{background:radial-gradient(900px 460px at 80% -10%,rgba(var(--ph-arena-primary,201,162,74),.2),transparent),radial-gradient(560px 460px at 10% 30%,rgba(var(--ph-arena-secondary,224,35,28),.1),transparent),transparent!important}
+body[data-sport] .hero{background:transparent!important}
 .btn{background:linear-gradient(135deg,#d7b968,var(--ph-gold))!important;color:var(--ph-ink)!important;border-color:rgba(223,231,224,.62)!important;border-radius:999px!important;box-shadow:0 10px 28px -16px rgba(201,162,74,.9)!important}
 .btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
 .btn.ghost,.btn.g{background:rgba(223,231,224,.035)!important;color:var(--ph-bone)!important;border-color:var(--ph-line)!important}
