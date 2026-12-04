@@ -1199,6 +1199,23 @@ body[data-layout-hero="b"] .chip .tx{ position:static; width:auto; height:auto; 
   <button class="nav-burger" type="button" aria-label="Menu" data-cursor><i></i><i></i></button>
 </header>
 
+<section class="live-center" id="ph-live-center" data-state="loading" aria-label="Live auction status">
+  <div class="live-center__head">
+    <span class="live-center__eyebrow"><i aria-hidden="true"></i> Live auction center</span>
+    <span class="live-center__status" id="ph-live-state" role="status" aria-live="polite">Checking rooms</span>
+  </div>
+  <div class="live-center__main">
+    <div class="live-center__copy">
+      <h2 class="live-center__title" id="ph-live-title">Find the room that’s live.</h2>
+      <p id="ph-live-detail">Checking the shared auction service…</p>
+    </div>
+    <div class="live-center__actions" id="ph-live-actions">
+      <a class="live-center__primary" href="#ipl">Choose a league</a>
+    </div>
+  </div>
+  <div class="live-center__rooms" id="ph-live-rooms" hidden></div>
+</section>
+
 <div class="page" id="top">
 
 <!-- ============================================================ hero -->
@@ -5025,5 +5042,5 @@ else addEventListener('DOMContentLoaded', boot);
 })();
 </script>
 
-<link rel="stylesheet" href="assets/ux.css"><script src="assets/ux.js" defer></script>
+<link rel="stylesheet" href="assets/ux.css"><script src="assets/ux.js" defer></script><script src="assets/room-backend.js"></script><script src="assets/live-center.js" defer></script>
 </body></html>
