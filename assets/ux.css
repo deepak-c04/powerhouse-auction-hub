@@ -209,6 +209,27 @@ body[data-sport] {
   border-color: rgba(255, 250, 242, .16) !important;
   box-shadow: none !important;
 }
+:where(.un) {
+  position: relative;
+  z-index: 50;
+  padding: env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+  border-bottom: 1px solid rgba(255, 250, 242, .16) !important;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+.un * { box-sizing: border-box; }
+.un-in { max-width: 1180px; min-height: 56px; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
+.un a { color: inherit; text-decoration: none; }
+.un-logo { flex: none; color: #fffaf2 !important; font: 800 17px/1 Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: .02em; white-space: nowrap; }
+.un-logo b { color: #ff5a00 !important; }
+.un-sw { flex: none; display: inline-flex; overflow: hidden; border: 1px solid rgba(255, 250, 242, .24); border-radius: 999px; font: 700 12px/1 Inter, ui-sans-serif, system-ui, sans-serif; }
+.un-sw a { padding: 7px 11px; color: rgba(255, 250, 242, .76) !important; }
+.un-sw a.on { color: #09090d !important; background: #ff5a00 !important; }
+.un-links { flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.un-links::-webkit-scrollbar { display: none; }
+.un-links a { padding: 8px 11px; border-radius: 8px; color: rgba(255, 250, 242, .68) !important; font: 600 13px/1 Inter, ui-sans-serif, system-ui, sans-serif; }
+.un-links a.on { color: #ff5a00 !important; background: rgba(255, 90, 0, .12) !important; }
+.un-links a.pl { margin-left: 4px; color: #09090d !important; background: #ff5a00 !important; }
+@media (max-width: 760px) { .un-logo { display: none; } .un-in { gap: 10px; } }
 :where(nav a, .links a, .gnav a, .un a, .un-links a) { color: rgba(255, 250, 242, .72) !important; }
 :where(nav a:hover, .links a:hover, .gnav a:hover, .un a:hover, .un-links a:hover,
        nav a:focus-visible, .un a:focus-visible) { color: #ff5a00 !important; }
@@ -779,6 +800,85 @@ body:not(.ph-home) .tm .cd {
   font-style: normal !important;
   letter-spacing: -.025em !important;
 }
+/* Match franchise browsing to the cleaner IPL team list. */
+body:not(.ph-home) .hero {
+  background: transparent !important;
+  background-image: none !important;
+}
+body:not(.ph-home) .hero :is(h1, h2) {
+  font-size: clamp(2rem, 4.4vw, 3rem) !important;
+  line-height: 1 !important;
+}
+body:not(.ph-home) button.tl:not(#ph-palette-scope) {
+  color: #fffaf2 !important;
+  background: #111116 !important;
+  border-color: rgba(255, 250, 242, .16) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  transition: border-color .18s ease, transform .18s ease !important;
+}
+body:not(.ph-home) button.tl .ry:not(#ph-palette-scope) { display: none !important; }
+body:not(.ph-home) button.tl .lo { width: 76px !important; height: 76px !important; margin: 0 auto 10px !important; }
+body:not(.ph-home) button.tl .nm:not(#ph-palette-scope) {
+  color: #fffaf2 !important;
+  font: 760 20px/1.12 Inter, ui-sans-serif, system-ui, sans-serif !important;
+  font-style: normal !important;
+  letter-spacing: -.035em !important;
+}
+body:not(.ph-home) button.tl .st:not(#ph-palette-scope) { color: rgba(255, 250, 242, .68) !important; font: 650 11px/1.3 Inter, ui-sans-serif, system-ui, sans-serif !important; }
+body:not(.ph-home) button.tl .st b:not(#ph-palette-scope) { color: #ff5a00 !important; font: 700 18px/1 "Bebas Neue", Impact, sans-serif !important; }
+body:not(.ph-home) button.tl .st i:not(#ph-palette-scope) { color: rgba(255, 250, 242, .68) !important; font: 650 10px/1 Inter, ui-sans-serif, system-ui, sans-serif !important; font-style: normal !important; }
+body:not(.ph-home) button.tl .op:not(#ph-palette-scope) { color: #ff5a00 !important; font: 700 12px/1.2 Inter, ui-sans-serif, system-ui, sans-serif !important; }
+body:not(.ph-home) button.tl:is(:hover, :focus-visible):not(#ph-palette-scope) { border-color: #ff5a00 !important; transform: translateY(-2px) !important; }
+body:not(.ph-home) button.tl:focus-visible { outline: 2px solid #ff5a00 !important; outline-offset: 3px !important; }
+body:not(.ph-home) button.tl.on:not(#ph-palette-scope) {
+  color: #fffaf2 !important;
+  background: #17171d !important;
+  border-color: #ff5a00 !important;
+  box-shadow: inset 3px 0 #ff5a00 !important;
+}
+/* Use the IPL number style on the WPL and BBL home demos too. */
+body.ph-home :where(.stats b, .bid) {
+  font-family: "Bebas Neue", Impact, sans-serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+}
+body.ph-home[data-sport="kabaddi"] .spotbn {
+  border-color: #ff5a00 !important;
+  background-image: linear-gradient(100deg, rgba(255, 90, 0, .2), #000 70%) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .45) !important;
+}
+body.ph-home[data-sport="kabaddi"] .spotbn b,
+body.ph-home[data-sport="kabaddi"] .spotbn .sunr * {
+  color: #ff5a00 !important;
+  fill: #ff5a00 !important;
+  stroke: #ff5a00 !important;
+  text-shadow: none !important;
+}
+/* Bring the Kabaddi legends directory into the same card typography. */
+body:not(.ph-home) .pc.el.ret .pcr:not(#ph-palette-scope) {
+  color: #ff5a00 !important;
+  font: 400 32px/1 "Bebas Neue", Impact, sans-serif !important;
+  font-style: normal !important;
+}
+body:not(.ph-home) .pc.el.ret .pcn {
+  color: #fffaf2 !important;
+  font: 760 19px/1.12 Inter, ui-sans-serif, system-ui, sans-serif !important;
+  font-style: normal !important;
+  letter-spacing: -.03em !important;
+}
+body:not(.ph-home) .pc.el.ret .pcp:not([style]):not(#ph-palette-scope) {
+  background-color: #17171d !important;
+  background-image: none !important;
+  border-color: rgba(255, 250, 242, .16) !important;
+}
+body:not(.ph-home) .pc.el.ret .pcp > span:not(#ph-palette-scope) { color: #ff5a00 !important; font: 700 38px/1 "Bebas Neue", Impact, sans-serif !important; }
+body:not(.ph-home) .pc.el.ret .pct b:not(#ph-palette-scope),
+body:not(.ph-home) .pc.el.ret .pcf b:not(#ph-palette-scope) { color: #ff5a00 !important; font: 700 19px/1 "Bebas Neue", Impact, sans-serif !important; }
+body:not(.ph-home) .pc.el.ret .pcs { opacity: .16 !important; animation: none !important; }
+body:not(.ph-home) .un-sw a.on:not(#ph-palette-scope) { color: #09090d !important; background: #ff5a00 !important; border-color: #ff5a00 !important; }
+body:not(.ph-home) .un-links a.on:not(#ph-palette-scope) { color: #ff5a00 !important; background: rgba(255, 90, 0, .12) !important; }
+body:not(.ph-home) .un-links a.pl:not(#ph-palette-scope) { color: #09090d !important; background: #ff5a00 !important; }
 @media (max-width: 600px) {
   body:not(.ph-home) .pod .pd h3 {
     font-size: 13px !important;
