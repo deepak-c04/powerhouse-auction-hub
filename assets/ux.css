@@ -154,14 +154,15 @@ p, li, figcaption { text-wrap: pretty; }
 .ph-film { position: relative; height: 420px; border-radius: 12px; overflow: hidden; }
 @media (max-width: 650px) { .ph-film { height: 480px; } }
 
-/* PH THREE-COLOR GEN Z REFRESH */
+/* PH THREE-COLOR SPORTS EDITORIAL SYSTEM */
 :root {
   color-scheme: dark;
   --ph-ink: #09090d;
   --ph-surface: #111116;
+  --ph-surface-raised: #17171d;
   --ph-bone: #fffaf2;
   --ph-muted: rgba(255, 250, 242, .68);
-  --ph-line: rgba(255, 250, 242, .18);
+  --ph-line: rgba(255, 250, 242, .16);
   --ph-gold: #ff5a00;
   --ph-red: #ff5a00;
   --ux-accent: #ff5a00;
@@ -169,97 +170,92 @@ p, li, figcaption { text-wrap: pretty; }
 }
 
 html { background: #09090d !important; }
-body { color: #fffaf2 !important; }
+body { color: #fffaf2 !important; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
 body[data-sport] {
   --ph-arena-primary: 255, 90, 0;
   --ph-arena-secondary: 255, 90, 0;
 }
 
-:where(h1, h2, h3, .display) {
+:where(h1, h2, h3, h4, .display, blockquote) {
   color: #fffaf2;
-  font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
-  font-weight: 900;
-  letter-spacing: .015em;
-  text-transform: uppercase;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-weight: 780;
+  letter-spacing: -.04em;
+  text-shadow: none;
+  text-transform: none;
   text-wrap: balance;
 }
-:where(h1) { line-height: .92; }
-:where(h2, h3) { line-height: .98; }
+:where(h1) { line-height: .98; }
+:where(h2, h3, h4) { line-height: 1.05; }
 :where(h1 span, .code, .bidn, .cur, .num, .stats b, .stt b, .pi em) {
   color: #ff5a00 !important;
 }
 :where(.cap, .eyebrow, .tag, .lbl, .role, .hero-kicker) {
-  color: #ff5a00 !important;
-  font-weight: 900;
+  color: rgba(255, 250, 242, .68) !important;
+  font: 650 11px/1.45 Inter, ui-sans-serif, system-ui, sans-serif;
   letter-spacing: .11em;
   text-transform: uppercase;
 }
 :where(.cap, .eyebrow, .hero-kicker) {
-  display: inline-flex;
-  align-items: center;
   width: fit-content;
-  padding: 6px 10px;
-  border: 1px solid #ff5a00;
-  background: #09090d;
-  box-shadow: 3px 3px 0 #ff5a00;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
-
 :where(nav, header.top, .un, .un-in, .un-hub) {
   color: #fffaf2 !important;
   background: rgba(9, 9, 13, .96) !important;
-  border-color: rgba(255, 250, 242, .2) !important;
-  box-shadow: 0 3px 0 #ff5a00, 0 16px 36px rgba(0, 0, 0, .32) !important;
+  border-color: rgba(255, 250, 242, .16) !important;
+  box-shadow: none !important;
 }
-:where(nav a, .links a, .gnav a, .un a, .un-links a) {
-  color: #fffaf2 !important;
-}
+:where(nav a, .links a, .gnav a, .un a, .un-links a) { color: rgba(255, 250, 242, .72) !important; }
 :where(nav a:hover, .links a:hover, .gnav a:hover, .un a:hover, .un-links a:hover,
-       nav a:focus-visible, .un a:focus-visible) {
-  color: #ff5a00 !important;
-}
-:where(a:not(.btn):not(.ux-trigger):not(.team):not(.tm)) { color: #ff5a00; }
+       nav a:focus-visible, .un a:focus-visible) { color: #ff5a00 !important; }
+:where(a:not(.btn):not(.ux-trigger):not(.team):not(.tm)) { color: #fffaf2; }
 
 :where(.card, .box, .pc, .team, .tm, .fp, .rivals, .rbox, .pod, .mode,
        .ux-cmd, .ux-mega, .ux-toast) {
   color: #fffaf2 !important;
   background-color: #111116 !important;
-  border: 1px solid rgba(255, 250, 242, .2) !important;
-  border-radius: 10px !important;
-  box-shadow: 4px 4px 0 rgba(255, 90, 0, .78) !important;
+  border: 1px solid rgba(255, 250, 242, .16) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
 }
 :where(.card:hover, .box:hover, .pc:hover, .team:hover, .tm:hover, .fp:hover,
        .rbox:hover, .pod:hover, .mode:hover) {
-  border-color: #ff5a00 !important;
-  box-shadow: 5px 5px 0 #ff5a00 !important;
-  transform: translateY(-3px);
+  border-color: rgba(255, 90, 0, .72) !important;
+  box-shadow: none !important;
+  transform: translateY(-2px);
 }
 :where(.fp.on, .team.on, .tm.on, .mode.on, .tab.on) {
   color: #09090d !important;
   background: #ff5a00 !important;
-  border-color: #fffaf2 !important;
-  box-shadow: 0 0 0 2px #ff5a00, 4px 4px 0 #fffaf2 !important;
+  border-color: #ff5a00 !important;
+  box-shadow: none !important;
 }
-
-:where(.btn, .ux-toast button, .ux-cmd li.it.sel) {
+:where(.btn, button, .ux-toast button, .ux-cmd li.it.sel) {
   color: #09090d !important;
   background: #ff5a00 !important;
-  border: 2px solid #fffaf2 !important;
-  border-radius: 8px !important;
-  box-shadow: 3px 3px 0 #fffaf2 !important;
-  font-weight: 900 !important;
-  letter-spacing: .025em;
-  text-transform: uppercase;
+  border: 1px solid #ff5a00 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  text-transform: none;
 }
 :where(.btn.ghost, .btn.g, .ghost, .ux-mega a:hover) {
   color: #fffaf2 !important;
-  background: #09090d !important;
-  border: 1px solid rgba(255, 250, 242, .45) !important;
-  box-shadow: 3px 3px 0 #ff5a00 !important;
+  background: #111116 !important;
+  border: 1px solid rgba(255, 250, 242, .22) !important;
+  box-shadow: none !important;
 }
 :where(input, select, textarea, .fld, .tools input, .ux-cmd input) {
   color: #fffaf2 !important;
-  background: #09090d !important;
-  border-color: rgba(255, 250, 242, .24) !important;
+  background: #111116 !important;
+  border: 1px solid rgba(255, 250, 242, .2) !important;
+  border-radius: 12px;
 }
 :where(input, select, textarea, .fld, .tools input):focus-visible {
   outline: 2px solid #ff5a00 !important;
@@ -270,87 +266,290 @@ body[data-sport] {
   background: #ff5a00 !important;
 }
 :where(td, th, .row, .list li, .item, .pc .pi, .tm .tx) {
-  border-color: rgba(255, 250, 242, .16) !important;
+  border-color: rgba(255, 250, 242, .14) !important;
 }
-:where(.bar, .pr .b) { background: rgba(255, 250, 242, .18) !important; }
+:where(.bar, .pr .b) { background: rgba(255, 250, 242, .16) !important; }
 :where(.bar i, .pr .b i) { background: #ff5a00 !important; }
 :where(.warn, .toast, .ux-toast) {
-  color: #09090d !important;
-  background: #ff5a00 !important;
-  border-color: #fffaf2 !important;
+  color: #fffaf2 !important;
+  background: #17171d !important;
+  border: 1px solid rgba(255, 90, 0, .72) !important;
 }
 :where(.ux-kbd, .ux-cmd kbd) {
   color: #fffaf2;
-  border-color: rgba(255, 250, 242, .32);
-  background: #111116;
+  border-color: rgba(255, 250, 242, .24);
+  background: #17171d;
 }
 :where(a:focus-visible, button:focus-visible, input:focus-visible,
        select:focus-visible, textarea:focus-visible) {
-  outline: 3px solid #ff5a00 !important;
+  outline: 2px solid #ff5a00 !important;
   outline-offset: 3px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :where(.card, .box, .pc, .team, .tm, .fp, .rbox, .pod, .mode) {
-    transition: none !important;
-  }
-}
-
-/* Keep legacy league templates inside the same three-color system. */
+/* Apply the three-color system to legacy content templates as well. */
 html, body { background-color: #09090d !important; overflow-x: clip !important; }
 body:not(.ph-home) *:not(#ph-palette-scope) {
   color: #fffaf2 !important;
-  border-color: rgba(255, 250, 242, .2) !important;
+  border-color: rgba(255, 250, 242, .16) !important;
   background-color: transparent !important;
 }
 body:not(.ph-home) :is(a:not(.btn):not(.ux-trigger), .cap, .eyebrow, .tag, .lbl, .role,
-         .hero-kicker, .code, .bidn, .cur, .num, .stats b, .stt b, .pi em,
-         .tab.on, .tabs .on, .chip.on, .chips .on):not(#ph-palette-scope) {
-  color: #ff5a00 !important;
-}
-body:not(.ph-home) :is(nav, header, .un, .un-in, .un-hub, .card, .box, .pc, .team, .tm,
-         .fp, .rivals, .rbox, .pod, .mode, .ph, .ux-cmd, .ux-mega, .ux-toast):not(#ph-palette-scope) {
-  background-color: #09090d !important;
-}
-body:not(.ph-home) :is(.btn, button, .ux-toast button, .ux-cmd li.it.sel):not(#ph-palette-scope) {
-  color: #09090d !important;
-  background-color: #ff5a00 !important;
-  background-image: none !important;
-  border-color: #fffaf2 !important;
-}
-body button:not(.btn):not(.ux-toast button):not(.on):not(.sel):not([aria-pressed="true"]):not(#ph-palette-scope) {
+         .hero-kicker, .code, .bidn, .cur, .num, .stats b, .stt b, .pi em):not(#ph-palette-scope) {
   color: #fffaf2 !important;
-  background-color: #09090d !important;
-  background-image: none !important;
-  border-color: rgba(255, 250, 242, .3) !important;
 }
-body:not(.ph-home) :is(.tab.on, .tabs .on, .chip.on, .chips .on):not(#ph-palette-scope) {
+body:not(.ph-home) :is(nav, header, .un, .un-in, .un-hub, .ux-cmd, .ux-mega, .ux-toast):not(#ph-palette-scope) {
+  background-color: #09090d !important;
+}
+body:not(.ph-home) :is(.card, .box, .pc, .team, .tm, .fp, .rivals, .rbox, .pod, .mode):not(#ph-palette-scope) {
+  color: #fffaf2 !important;
+  background-color: #111116 !important;
+  border: 1px solid rgba(255, 250, 242, .16) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+body:not(.ph-home) :is(.team, .tm, .pc, .pod) { background-image: none !important; }
+body:not(.ph-home) :is(.team.on, .tm.on, .mode.on) {
+  color: #fffaf2 !important;
+  background-color: #17171d !important;
+  border-color: #ff5a00 !important;
+  box-shadow: inset 3px 0 #ff5a00 !important;
+}
+body:not(.ph-home) :is(.btn, button:not(.tm):not(.team), .ux-toast button,
+                       .ux-cmd li.it.sel):not(#ph-palette-scope) {
   color: #09090d !important;
   background-color: #ff5a00 !important;
-  border-color: #fffaf2 !important;
+  background-image: none !important;
+  border: 1px solid #ff5a00 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+body:not(.ph-home) button:not(.btn):not(.ux-toast button):not(.on):not(.sel):not([aria-pressed="true"]):not(#ph-palette-scope) {
+  color: #fffaf2 !important;
+  background: #111116 !important;
+  border: 1px solid rgba(255, 250, 242, .2) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
 }
 body:not(.ph-home) :is(.btn.ghost, .btn.g, .ghost, .ux-trigger):not(#ph-palette-scope) {
   color: #fffaf2 !important;
-  background-color: #09090d !important;
-  border-color: rgba(255, 250, 242, .4) !important;
+  background: #111116 !important;
+  border: 1px solid rgba(255, 250, 242, .22) !important;
+  box-shadow: none !important;
+}
+body:not(.ph-home) :is(.tab.on, .tabs .on, .chip.on, .chips .on,
+                       button.on:not(.tm):not(.team),
+                       [aria-pressed="true"]:not(.tm):not(.team)):not(#ph-palette-scope) {
+  color: #09090d !important;
+  background: #ff5a00 !important;
+  border-color: #ff5a00 !important;
+  box-shadow: none !important;
 }
 body:not(.ph-home) :is(input, select, textarea, .fld, .tools input, .ux-cmd input):not(#ph-palette-scope) {
   color: #fffaf2 !important;
-  background-color: #09090d !important;
-  border-color: rgba(255, 250, 242, .3) !important;
+  background: #111116 !important;
+  border: 1px solid rgba(255, 250, 242, .2) !important;
+  border-radius: 12px !important;
 }
-body:not(.ph-home) :is(.card, .box, .pc, .team, .tm, .fp, .rivals, .rbox, .pod, .mode):not(#ph-palette-scope) {
-  box-shadow: 3px 3px 0 rgba(255, 90, 0, .72) !important;
-}
-body:not(.ph-home) .team:not(#ph-palette-scope) { background-image: none !important; border-left-color: #ff5a00 !important; }
 body:not(.ph-home) :is(.warn, .toast):not(#ph-palette-scope) {
-  color: #09090d !important;
-  background-color: #ff5a00 !important;
-  border-color: #fffaf2 !important;
+  color: #fffaf2 !important;
+  background: #17171d !important;
+  border: 1px solid rgba(255, 90, 0, .72) !important;
 }
-body:not(.ph-home) :is(a:focus-visible, button:focus-visible, input:focus-visible,
-         select:focus-visible, textarea:focus-visible):not(#ph-palette-scope) {
-  outline-color: #ff5a00 !important;
+
+/* League navigation gets a compact utility row and a readable page-tab row. */
+body:has(.un-links) .un {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(255, 250, 242, .12) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+body:has(.un-links) .un-in {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center;
+  width: 100%;
+  max-width: 1380px !important;
+  height: auto !important;
+  min-height: 56px;
+  margin: 0 auto;
+  padding: 8px clamp(14px, 2.6vw, 32px) 0;
+  gap: 6px 12px;
+  box-shadow: none !important;
+}
+body:has(.un-links) .un-hub { order: 1; border-color: rgba(255, 250, 242, .22) !important; }
+body:has(.un-links) .ux-trigger--hub { order: 2; margin-left: 0 !important; }
+body:has(.un-links) .un-logo { order: 3; margin-right: auto; }
+body:has(.un-links) .un-logo b { color: #ff5a00 !important; }
+body:has(.un-links) .un-sw { order: 4; }
+body:has(.un-links) .un-sw a { color: rgba(255, 250, 242, .68) !important; }
+body:has(.un-links) .un-sw a.on {
+  color: #09090d !important;
+  background: #ff5a00 !important;
+  border-color: #ff5a00 !important;
+}
+body:has(.un-links) .un-links {
+  order: 5;
+  flex: 0 0 100% !important;
+  width: 100%;
+  min-width: 0;
+  gap: 2px;
+  margin: 0;
+  padding: 5px 0 0;
+  border-top: 1px solid rgba(255, 250, 242, .12);
+  overflow-x: auto;
+}
+body:has(.un-links) .un-links a {
+  flex: 0 0 auto;
+  padding: 8px 10px;
+  border-radius: 9px 9px 0 0;
+  border-bottom: 2px solid transparent;
+  color: rgba(255, 250, 242, .68) !important;
+  font: 600 12px/1.2 Inter, ui-sans-serif, system-ui, sans-serif;
+  text-transform: none;
+}
+body:has(.un-links) .un-links a.on {
+  color: #fffaf2 !important;
+  background: rgba(255, 90, 0, .12) !important;
+  border-bottom-color: #ff5a00 !important;
+}
+body:has(.un-links) .un-links a.pl {
+  color: #09090d !important;
+  background: #ff5a00 !important;
+  border-bottom-color: #ff5a00 !important;
+  border-radius: 9px 9px 0 0;
+}
+
+/* Make the landing hub and every information page read as one product. */
+body:not(.ph-home) :is(h1, h2, h3, h4, .display) {
+  color: #fffaf2 !important;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+  font-weight: 780 !important;
+  letter-spacing: -.04em !important;
+  text-shadow: none !important;
+  text-transform: none !important;
+  filter: none !important;
+}
+body:not(.ph-home) h1, body:not(.ph-home) .display {
+  font-size: clamp(2.25rem, 5.5vw, 4.2rem) !important;
+  line-height: .98 !important;
+}
+body:not(.ph-home) :is(h2, .h-sec) {
+  font-size: clamp(1.4rem, 3vw, 2.15rem) !important;
+  line-height: 1.04 !important;
+}
+body:not(.ph-home) :is(.cap, .eyebrow, .tag, .lbl, .role, .hero-kicker) {
+  color: rgba(255, 250, 242, .62) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font: 650 10px/1.45 Inter, ui-sans-serif, system-ui, sans-serif !important;
+  letter-spacing: .12em !important;
+}
+body:not(.ph-home) :is(a:not(.btn):not(.ux-trigger), .links a, .gnav a) {
+  color: rgba(255, 250, 242, .76) !important;
+  text-decoration-color: rgba(255, 90, 0, .5);
+}
+body:not(.ph-home) :is(a:not(.btn):not(.ux-trigger):hover, .links a:hover, .gnav a:hover) {
+  color: #ff5a00 !important;
+}
+body:not(.ph-home) :is(.card, .box, .pc, .team, .tm, .fp, .rivals, .rbox, .pod, .mode,
+                       details, .hm-t, .scout-toolbar, .scout-dialog) {
+  color: #fffaf2 !important;
+  background-color: #111116 !important;
+  border: 1px solid rgba(255, 250, 242, .14) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+body:not(.ph-home) :is(.pod, .team, .tm) { background-image: none !important; }
+body:not(.ph-home) :is(.card, .box, .pc, .team, .tm, .rbox, .pod, .mode):hover {
+  border-color: rgba(255, 90, 0, .65) !important;
+  transform: translateY(-2px);
+}
+body:not(.ph-home) :is(.team.on, .tm.on, .mode.on) {
+  color: #fffaf2 !important;
+  background: #17171d !important;
+  border-color: #ff5a00 !important;
+  box-shadow: inset 3px 0 #ff5a00 !important;
+}
+body:not(.ph-home) :is(.chip, .tab, .tabs button, .chips button) {
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+  font-weight: 650 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+body:not(.ph-home) :is(.tab.on, .tabs .on, .chip.on, .chips .on) {
+  color: #09090d !important;
+  background: #ff5a00 !important;
+  border-color: #ff5a00 !important;
+}
+body:not(.ph-home) :is(.scout-toolbar, .tools, .flt, .cmpbar) {
+  background: #111116 !important;
+  border-color: rgba(255, 250, 242, .14) !important;
+  box-shadow: none !important;
+}
+body:not(.ph-home) :is(table, .table) { border-color: rgba(255, 250, 242, .14) !important; }
+body:not(.ph-home) :is(th, thead) {
+  color: rgba(255, 250, 242, .68) !important;
+  background: #111116 !important;
+}
+body:not(.ph-home) :is(td, th, .row, .list li, .item) { border-color: rgba(255, 250, 242, .12) !important; }
+body:not(.ph-home) tbody tr:hover td { background: rgba(255, 90, 0, .06) !important; }
+body:not(.ph-home) :is(.bar, .pr .b) { background: rgba(255, 250, 242, .16) !important; }
+body:not(.ph-home) :is(.bar i, .pr .b i) { background: #ff5a00 !important; }
+body:not(.ph-home) :is(.warn, .toast, .scout-dialog) {
+  color: #fffaf2 !important;
+  background: #17171d !important;
+  border-color: rgba(255, 90, 0, .68) !important;
+}
+body:not(.ph-home) :is(.links a, .chapters a) { color: rgba(255, 250, 242, .68) !important; }
+body:not(.ph-home) :is(.links a:hover, .chapters a:hover, .chapters .on) { color: #ff5a00 !important; }
+body:not(.ph-home) :is(header.top, .top) {
+  border-bottom: 1px solid rgba(255, 250, 242, .12) !important;
+  box-shadow: none !important;
+}
+body:not(.ph-home) :is(.card--ipl, .card--wpl, .card--bbl, .card--kabaddi) {
+  border-radius: 18px !important;
+  box-shadow: none !important;
+}
+body:not(.ph-home) :is(.pname, .pn, .fcap, .shn, .big, .rk) {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+  font-style: normal !important;
+  letter-spacing: -.025em !important;
+}
+body:not(.ph-home) :is(input, select, textarea, .fld, .tools input):focus-visible {
+  outline: 2px solid #ff5a00 !important;
+  outline-offset: 2px;
+  border-color: #ff5a00 !important;
+}
+body:not(.ph-home) :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #ff5a00 !important;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  body:has(.un-links) .un-in { gap: 6px 9px; padding-inline: 14px; }
+  body:has(.un-links) .un-sw { min-width: 0; max-width: calc(100vw - 106px); }
+  body:has(.un-links) .un-sw a { padding: 8px 9px; }
+  body:has(.un-links) .un-links { padding-top: 4px; }
+  body:has(.un-links) .un-links a { padding: 8px 9px; font-size: 12px; }
+  body:not(.ph-home) h1, body:not(.ph-home) .display { font-size: clamp(2rem, 10vw, 3.1rem) !important; }
+  body:not(.ph-home) main > .wrap { max-width: 100% !important; padding-inline: 16px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.card, .box, .pc, .team, .tm, .fp, .rbox, .pod, .mode) {
+    transition: none !important;
+    transform: none !important;
+  }
+  body:has(.un-links) .un { scroll-behavior: auto !important; }
 }
 
 /* Home pages: a calmer editorial direction with league-specific headlines. */
@@ -550,3 +749,41 @@ body.ph-home .kgx-r {
 }
 body.ph-home .kgx-t { transform: none !important; rotate: none !important; }
 body.ph-home .kgx-g::after { display: none !important; }
+
+/* Keep content cards readable when league-specific art adds extra effects. */
+body:not(.ph-home) .pc.phx-card::before {
+  display: none !important;
+  animation: none !important;
+}
+body:not(.ph-home) .pod > .pd:not(#ph-palette-scope) {
+  color: #fffaf2 !important;
+  background: #111116 !important;
+  border-color: rgba(255, 250, 242, .16) !important;
+  box-shadow: none !important;
+}
+body:not(.ph-home) .list .rw:not(#ph-palette-scope)::before {
+  background: linear-gradient(90deg, rgba(255, 90, 0, .2), transparent) !important;
+}
+html body:not(.ph-home) #tg .tm.on {
+  color: #fffaf2 !important;
+  background: #17171d !important;
+  background-image: none !important;
+  border-color: #ff5a00 !important;
+  box-shadow: inset 3px 0 #ff5a00 !important;
+  outline: 1px solid #ff5a00 !important;
+  outline-offset: 2px !important;
+  transform: none !important;
+}
+body:not(.ph-home) .tm .cd {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+  font-style: normal !important;
+  letter-spacing: -.025em !important;
+}
+@media (max-width: 600px) {
+  body:not(.ph-home) .pod .pd h3 {
+    font-size: 13px !important;
+    line-height: 1.15 !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+}
